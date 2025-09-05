@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Search</title>
+    <link rel="stylesheet" href="/static/css/better_style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <div class="logo-circle">♫</div>
+                <h1>Music Search</h1>
+            </div>
+            <p class="subtitle">Find any song with smart AI</p>
+        </header>
+
+        <!-- Search Bar -->
+        <div class="search-area">
+            <div class="search-bar">
+                <input type="text" 
+                       id="searchInput" 
+                       class="search-input" 
+                       placeholder="Type lyrics or song name..."
+                       autocomplete="off">
+                <button id="searchBtn" class="search-button">
+                    Search
+                </button>
+            </div>
+            
+            <!-- Quick buttons -->
+            <div class="quick-buttons">
+                <button class="chip" onclick="doSearch('trending music 2024')">Trending Now</button>
+                <button class="chip" onclick="doSearch('spanish hits')">Spanish Hits</button>
+                <button class="chip" onclick="doSearch('english pop')">Pop Music</button>
+                <button class="chip" onclick="doSearch('chill songs')">Chill Vibes</button>
+            </div>
+        </div>
+
+        <!-- Loading -->
+        <div id="loading" class="loading hidden">
+            <div class="spinner"></div>
+            <p>Searching...</p>
+        </div>
+
+        <!-- Results -->
+        <section id="results" class="results hidden">
+            <h2 class="results-title">Search Results</h2>
+            <div id="resultsContainer" class="results-container"></div>
+        </section>
+
+        <!-- Video Player -->
+        <div id="videoModal" class="modal hidden">
+            <div class="modal-bg" onclick="closeModal()"></div>
+            <div class="modal-box">
+                <button class="close-btn" onclick="closeModal()">×</button>
+                <div class="video-container">
+                    <iframe id="videoPlayer" frameborder="0" allowfullscreen></iframe>
+                </div>
+                <div class="video-info">
+                    <h3 id="videoTitle"></h3>
+                    <p id="videoChannel"></p>
+                    <div class="video-actions">
+                        <button class="btn-primary" onclick="selectVideo()">
+                            ✓ This is it!
+                        </button>
+                        <button class="btn-secondary" onclick="wrongVideo()">
+                            × Wrong song
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Message -->
+        <div id="message" class="message hidden">
+            <span id="messageText"></span>
+        </div>
+    </div>
+
+    <script src="/static/js/better_app.js"></script>
+</body>
+</html>

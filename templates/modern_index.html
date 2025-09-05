@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube AI Search</title>
+    <link rel="stylesheet" href="/static/css/modern_style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Modern Header -->
+        <header class="app-header">
+            <div class="logo">
+                <span class="logo-icon">🎵</span>
+                <span class="logo-text">MusicFinder AI</span>
+            </div>
+            <div class="header-subtitle">Find any song instantly</div>
+        </header>
+
+        <!-- Search Section -->
+        <main class="main-content">
+            <div class="search-section">
+                <div class="search-wrapper">
+                    <input type="text" 
+                           id="searchInput" 
+                           class="search-input" 
+                           placeholder="Type lyrics, song name, or hum..." 
+                           autocomplete="off">
+                    <button id="searchBtn" class="search-button">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.35-4.35"></path>
+                        </svg>
+                    </button>
+                </div>
+                
+                <!-- Quick suggestions -->
+                <div id="suggestions" class="suggestions-box hidden"></div>
+            </div>
+
+            <!-- Loading State -->
+            <div id="loadingState" class="loading-state hidden">
+                <div class="pulse-loader">
+                    <div class="pulse"></div>
+                    <div class="pulse"></div>
+                    <div class="pulse"></div>
+                </div>
+                <p class="loading-text">Finding your music...</p>
+            </div>
+
+            <!-- Results Grid -->
+            <div id="resultsSection" class="results-section hidden">
+                <div class="results-header">
+                    <h2 class="results-title">Found these matches</h2>
+                    <button id="clearBtn" class="clear-button hidden">Clear all</button>
+                </div>
+                
+                <div id="resultsGrid" class="results-grid"></div>
+            </div>
+        </main>
+
+        <!-- Modern Video Preview Modal -->
+        <div id="videoModal" class="video-modal hidden">
+            <div class="modal-backdrop"></div>
+            <div class="modal-content">
+                <button class="modal-close">×</button>
+                <h3 id="modalTitle" class="modal-title"></h3>
+                <div class="video-container">
+                    <iframe id="videoFrame" frameborder="0" allowfullscreen></iframe>
+                </div>
+                <div class="modal-actions">
+                    <button id="acceptBtn" class="btn-primary">
+                        <span>✓</span> This is it!
+                    </button>
+                    <button id="rejectBtn" class="btn-secondary">
+                        <span>→</span> Keep searching
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast Notifications -->
+        <div id="toast" class="toast hidden"></div>
+    </div>
+
+    <script src="/static/js/modern_app.js"></script>
+</body>
+</html>

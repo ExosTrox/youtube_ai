@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI YouTube Search</title>
+    <link rel="stylesheet" href="/static/css/enhanced_style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🧠 AI YouTube Search</h1>
+            <p>Smart AI that understands partial lyrics & learns from your choices</p>
+            <div class="ai-badge">✨ Enhanced AI v2.0</div>
+            <div id="aiStatus" class="ai-status" style="margin-top: 10px; color: rgba(255,255,255,0.9); font-size: 14px;">
+                <span id="intelligenceLevel">Intelligence: Loading...</span>
+            </div>
+        </header>
+
+        <div class="search-container">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Type any lyrics, even if incorrect..." autocomplete="off">
+                <button id="searchBtn" class="search-btn">🔍 Search</button>
+            </div>
+
+            <div id="suggestions" class="suggestions hidden"></div>
+        </div>
+
+        <div id="loadingSpinner" class="loading hidden">
+            <div class="spinner"></div>
+            <p>🤖 AI is analyzing your input...</p>
+        </div>
+
+        <div id="results" class="results-container hidden">
+            <div class="results-header">
+                <h2>Search Results</h2>
+                <span id="excludedCount" class="excluded-count hidden"></span>
+            </div>
+            <div id="videoList" class="video-list"></div>
+        </div>
+
+        <div id="videoPreview" class="video-preview hidden">
+            <div class="preview-content">
+                <h3 id="previewTitle"></h3>
+                <div class="video-wrapper">
+                    <iframe id="videoFrame" width="560" height="315" frameborder="0" allowfullscreen></iframe>
+                </div>
+                <div class="preview-actions" style="display: flex; gap: 15px; justify-content: center;">
+                    <button id="acceptBtn" class="accept-btn-small" style="padding: 12px 30px; font-size: 16px;">
+                        ✅ This is it!
+                    </button>
+                    <button id="rejectBtn" class="delete-btn" style="padding: 12px 30px; font-size: 16px;">
+                        ❌ Wrong song
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="notification" class="notification hidden"></div>
+    </div>
+
+    <script src="/static/js/enhanced_app.js"></script>
+</body>
+</html>

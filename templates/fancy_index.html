@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WAVE • Music Discovery</title>
+    <link rel="stylesheet" href="/static/css/fancy_style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="aurora-bg">
+        <div class="aurora aurora-1"></div>
+        <div class="aurora aurora-2"></div>
+        <div class="aurora aurora-3"></div>
+        <div class="floating-orb orb-1"></div>
+        <div class="floating-orb orb-2"></div>
+        <div class="floating-orb orb-3"></div>
+    </div>
+
+    <!-- Main App -->
+    <div class="app">
+        <!-- Fancy Header -->
+        <header class="header-fancy">
+            <div class="logo-container">
+                <div class="logo-glow"></div>
+                <h1 class="logo-text">
+                    <span class="logo-letter">W</span>
+                    <span class="logo-letter">A</span>
+                    <span class="logo-letter">V</span>
+                    <span class="logo-letter">E</span>
+                </h1>
+            </div>
+            <p class="tagline">Discover your sound</p>
+        </header>
+
+        <!-- Search Area -->
+        <div class="search-container">
+            <div class="search-glow"></div>
+            <div class="search-glass">
+                <div class="search-inner">
+                    <input type="text" 
+                           id="searchInput" 
+                           class="search-field" 
+                           placeholder="whisper your melody..."
+                           autocomplete="off">
+                    <button id="searchBtn" class="search-trigger">
+                        <span class="search-icon">⚡</span>
+                    </button>
+                </div>
+                <div class="search-hint">try: "nanana" or any lyrics</div>
+            </div>
+        </div>
+
+        <!-- Loading Animation -->
+        <div id="loader" class="loader hidden">
+            <div class="sound-wave">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+
+        <!-- Results Area -->
+        <div id="results" class="results-container hidden">
+            <div class="results-inner">
+                <h2 class="results-title">
+                    <span class="title-word">D</span>
+                    <span class="title-word">i</span>
+                    <span class="title-word">s</span>
+                    <span class="title-word">c</span>
+                    <span class="title-word">o</span>
+                    <span class="title-word">v</span>
+                    <span class="title-word">e</span>
+                    <span class="title-word">r</span>
+                    <span class="title-word">e</span>
+                    <span class="title-word">d</span>
+                </h2>
+                <div id="resultsGrid" class="results-grid"></div>
+            </div>
+        </div>
+
+        <!-- Video Preview -->
+        <div id="preview" class="preview-modal hidden">
+            <div class="preview-bg" onclick="closePreview()"></div>
+            <div class="preview-box">
+                <button class="preview-close" onclick="closePreview()">
+                    <span>×</span>
+                </button>
+                <div class="preview-video">
+                    <iframe id="videoFrame" frameborder="0" allowfullscreen></iframe>
+                </div>
+                <div class="preview-info">
+                    <h3 id="previewTitle"></h3>
+                    <div class="preview-actions">
+                        <button id="acceptBtn" class="btn-glass btn-accept">
+                            <span class="btn-shine"></span>
+                            <span class="btn-text">This is it</span>
+                        </button>
+                        <button id="rejectBtn" class="btn-glass btn-reject">
+                            <span class="btn-shine"></span>
+                            <span class="btn-text">Keep looking</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Fancy Toast -->
+        <div id="toast" class="toast-fancy hidden">
+            <div class="toast-glow"></div>
+            <span class="toast-text"></span>
+        </div>
+    </div>
+
+    <script src="/static/js/fancy_app.js"></script>
+</body>
+</html>

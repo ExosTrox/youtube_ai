@@ -1,0 +1,84 @@
+{
+  "learned_patterns": {},
+  "rejected_songs": {},
+  "accepted_songs": {
+    "SeHhBGrRER4": 1,
+    "WenYxs-UtWI": 1,
+    "vRBgZ4aMPio": 1
+  },
+  "query_patterns": {
+    "ho_ho_ho_hoy_tengo_ganas_de_pegarmela": {
+      "successful": [
+        {
+          "title": "11 - ysy a - ganas (prod. oniria)",
+          "pattern": [],
+          "search_type": "unknown"
+        }
+      ],
+      "failed": []
+    },
+    "soy_don_dimadon": {
+      "successful": [
+        {
+          "title": "spreen - max win",
+          "pattern": [],
+          "search_type": "unknown"
+        }
+      ],
+      "failed": []
+    },
+    "uhhhhhhhhh_uh_uh_chequea": {
+      "successful": [
+        {
+          "title": "don omar - virtual diva",
+          "pattern": [],
+          "search_type": "unknown"
+        }
+      ],
+      "failed": []
+    }
+  },
+  "user_preferences": {
+    "liked_genres": {},
+    "disliked_genres": {},
+    "liked_artists": {
+      "spreen": 1,
+      "omar": 1
+    },
+    "disliked_artists": {},
+    "preferred_search_types": {}
+  },
+  "learning_history": [
+    {
+      "timestamp": "2025-09-05T12:56:49.070925",
+      "action": "accept",
+      "query": "ho ho ho hoy tengo ganas de pegarmela",
+      "video_title": "11 - ysy a - ganas (prod. oniria)",
+      "video_id": "SeHhBGrRER4",
+      "context": {
+        "search_type": "unknown"
+      }
+    },
+    {
+      "timestamp": "2025-09-05T13:01:37.503185",
+      "action": "accept",
+      "query": "soy don dimadon",
+      "video_title": "spreen - max win",
+      "video_id": "WenYxs-UtWI",
+      "context": {
+        "search_type": "unknown"
+      }
+    },
+    {
+      "timestamp": "2025-09-05T14:14:22.606285",
+      "action": "accept",
+      "query": "uhhhhhhhhh uh uh chequea",
+      "video_title": "don omar - virtual diva",
+      "video_id": "vRBgZ4aMPio",
+      "context": {
+        "search_type": "unknown"
+      }
+    }
+  ],
+  "intelligence_level": 15
+}

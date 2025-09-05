@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SoundWave - Premium Music Discovery</title>
+    <link rel="stylesheet" href="/static/css/premium_style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app">
+        <!-- Animated Background -->
+        <div class="bg-animation">
+            <div class="gradient-sphere sphere-1"></div>
+            <div class="gradient-sphere sphere-2"></div>
+            <div class="gradient-sphere sphere-3"></div>
+        </div>
+        
+        <!-- Header -->
+        <header class="header">
+            <div class="logo-container">
+                <div class="logo-glow"></div>
+                <svg class="logo-icon" viewBox="0 0 64 64" fill="none">
+                    <circle cx="32" cy="32" r="28" stroke="url(#logo-gradient)" stroke-width="3" opacity="0.8"/>
+                    <circle cx="32" cy="32" r="20" stroke="url(#logo-gradient)" stroke-width="2" opacity="0.6"/>
+                    <circle cx="32" cy="32" r="12" stroke="url(#logo-gradient)" stroke-width="1" opacity="0.4"/>
+                    <path d="M24 40V24L40 32L24 40Z" fill="url(#logo-gradient)"/>
+                    <defs>
+                        <linearGradient id="logo-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#667EEA"/>
+                            <stop offset="50%" stop-color="#764BA2"/>
+                            <stop offset="100%" stop-color="#F093FB"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <h1 class="logo-text">
+                    <span class="gradient-text">SoundWave</span>
+                </h1>
+            </div>
+            <p class="tagline">Discover Music with AI Intelligence</p>
+        </header>
+
+        <!-- Search Section -->
+        <div class="search-section">
+            <div class="search-container glass">
+                <div class="search-inner">
+                    <div class="search-icon-wrapper">
+                        <svg class="search-icon" viewBox="0 0 24 24" fill="none">
+                            <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/>
+                            <path d="m21 21-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <input type="text" 
+                           id="searchInput" 
+                           class="search-input" 
+                           placeholder="Search for any song, artist, or lyrics..."
+                           autocomplete="off">
+                    <button id="searchBtn" class="search-btn">
+                        <span class="btn-text">Search</span>
+                        <div class="btn-glow"></div>
+                    </button>
+                </div>
+                
+                <!-- Trending Tags -->
+                <div class="trending-tags">
+                    <span class="tag-label">Trending:</span>
+                    <button class="tag-pill" onclick="searchTag('viral tiktok songs')">
+                        <span class="tag-emoji">🔥</span> Viral Hits
+                    </button>
+                    <button class="tag-pill" onclick="searchTag('reggaeton 2024')">
+                        <span class="tag-emoji">🎵</span> Reggaeton
+                    </button>
+                    <button class="tag-pill" onclick="searchTag('taylor swift')">
+                        <span class="tag-emoji">✨</span> Taylor Swift
+                    </button>
+                    <button class="tag-pill" onclick="searchTag('bad bunny')">
+                        <span class="tag-emoji">🐰</span> Bad Bunny
+                    </button>
+                    <button class="tag-pill" onclick="searchTag('chill vibes')">
+                        <span class="tag-emoji">🌊</span> Chill
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loader -->
+        <div id="loader" class="loader hidden">
+            <div class="pulse-loader">
+                <div class="pulse"></div>
+                <div class="pulse"></div>
+                <div class="pulse"></div>
+            </div>
+            <p class="loader-text">AI is finding perfect matches...</p>
+        </div>
+
+        <!-- Results -->
+        <section id="results" class="results hidden">
+            <div class="results-header">
+                <h2 class="results-title">
+                    <span class="gradient-text">Discovered Songs</span>
+                </h2>
+                <div class="results-actions">
+                    <span id="resultCount" class="result-count"></span>
+                    <button id="newSearchBtn" class="new-search-btn glass" onclick="newSearch()">
+                        New Search
+                    </button>
+                </div>
+            </div>
+            
+            <div id="resultsGrid" class="results-grid"></div>
+        </section>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="empty-state">
+            <div class="empty-visual">
+                <div class="wave wave-1"></div>
+                <div class="wave wave-2"></div>
+                <div class="wave wave-3"></div>
+            </div>
+            <h3 class="empty-title gradient-text">Start Your Musical Journey</h3>
+            <p class="empty-text">Type any lyrics, song name, or artist above</p>
+        </div>
+
+        <!-- Video Modal -->
+        <div id="modal" class="modal hidden">
+            <div class="modal-overlay" onclick="closeVideo()"></div>
+            <div class="modal-content glass">
+                <button class="modal-close" onclick="closeVideo()">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+                    </svg>
+                </button>
+                <div class="modal-video">
+                    <iframe id="videoFrame" frameborder="0" allowfullscreen></iframe>
+                </div>
+                <div class="modal-info">
+                    <h3 id="modalTitle" class="modal-title"></h3>
+                    <p id="modalArtist" class="modal-artist"></p>
+                    <div class="modal-actions">
+                        <button class="action-btn action-accept" onclick="acceptSong()">
+                            <div class="btn-shine"></div>
+                            <svg viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/>
+                            </svg>
+                            <span>Perfect!</span>
+                        </button>
+                        <button class="action-btn action-reject" onclick="rejectSong()">
+                            <div class="btn-shine"></div>
+                            <svg viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"/>
+                            </svg>
+                            <span>Not This</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast -->
+        <div id="toast" class="toast hidden">
+            <div class="toast-inner">
+                <span id="toastIcon" class="toast-icon"></span>
+                <span id="toastText" class="toast-text"></span>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/premium_app.js"></script>
+</body>
+</html>
